@@ -1,0 +1,20 @@
+# the program is kept packed: bin/totum-core.xz
+/bin/totum-core
+/bin/totum-core.old
+
+# of the installation itself
+/Conf.toml
+/Crypto.key
+/Totum.license
+/CalculateExtensions.php
+/FPM.totum.php.ini
+/CLI.totum.php.ini
+/interfaces/
+/http/interfaces/
+/http/fls/*/
+/secureFiles/
+/totumTmpfiles/
+/myLogs/
+/copies/
+.idea
+.DS_Store

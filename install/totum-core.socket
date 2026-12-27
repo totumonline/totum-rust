@@ -1,0 +1,11 @@
+# The sockets of the core. Systemd holds them while the core is started again: requests wait for it and are not refused.
+[Unit]
+Description=Sockets of the Totum core
+
+[Socket]
+ListenStream=127.0.0.1:8282
+ListenStream=127.0.0.1:8283
+NoDelay=true
+
+[Install]
+WantedBy=sockets.target

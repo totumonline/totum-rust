@@ -1,0 +1,23 @@
+[Unit]
+Description=Totum core
+Requires=totum-core.socket
+After=totum-core.socket postgresql.service
+
+[Service]
+User=totum
+Group=totum
+# the folder of the installation with Conf.toml
+WorkingDirectory=/home/totum/totum-rust
+# the addresses are the same as in totum-core.socket
+ExecStart=/home/totum/totum-rust/bin/totum-core Conf.toml 127.0.0.1:8282 127.0.0.1:8283
+Restart=always
+RestartSec=1
+# the core ends what it has begun; it must be longer than two stop_time of Conf.toml
+TimeoutStopSec=90
+# only the core itself is told to stop: programs that work for it go on till it ends
+KillMode=mixed
+# the end of a process that makes PDF is not the end of the core
+OOMPolicy=continue
+
+[Install]
+WantedBy=multi-user.target

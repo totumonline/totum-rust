@@ -1,0 +1,55 @@
+#!/bin/bash
+# bin/totum: commands of Totum for the console, from any folder. All of them but these two are executed by the core itself:
+#   unpack                 takes the core out of bin/totum-core.xz
+#   git-update [--force]   takes the new version from GitHub, starts the core again and updates the system tables of all the schemas
+set -euo pipefail
+root=$(dirname "$(dirname "$(readlink -f "$0")")")
+core=$root/bin/totum-core
+branch=main
+
+unpack() {
+    # the program that works now is not touched: the new one takes its name
+    xz -dc "$core.xz" > "$core.new"
+    chmod 755 "$core.new"
+    if [ -f "$core" ]; then cp -p "$core" "$core.old"; fi
+    mv "$core.new" "$core"
+}
+
+major() { sed 's/[^0-9].*//;q'; }
+
+git_update() {
+    cd "$root"
+    git fetch -q origin "$branch" || { echo "The new version is not received from GitHub." >&2; exit 1; }
+    local old new
+    old=$(cat TOTUM_VERSION)
+    new=$(git show FETCH_HEAD:TOTUM_VERSION)
+    if [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] && [ "${1:-}" != --force ]; then
+        echo "Totum $old is the last version."
+        return
+    fi
+    if [ "$(echo "$old" | major)" != "$(echo "$new" | major)" ] && [ "${1:-}" != --force ]; then
+        echo "This update will change the major version from $old to $new. Check server settings and backward compatibility" \
+            "violations at https://github.com/totumonline/totum-rust/blob/$branch/UPDATES.md" >&2
+        echo "Use --force if you are sure about the update." >&2
+        exit 1
+    fi
+    git merge -q --ff-only FETCH_HEAD || { echo "Files of Totum are changed here: git status" >&2; exit 1; }
+    unpack
+    sudo service totum-core restart
+    "$core" --conf "$root/Conf.toml" schemas-update
+    echo "Totum is updated: $old -> $new. The previous program is $core.old"
+}
+
+case "${1:-}" in
+    unpack) unpack ;;
+    git-update)
+        case "${2:-}" in
+            "" | --force) git_update "${2:-}" ;;
+            *) echo "Usage: bin/totum git-update [--force]" >&2; exit 1 ;;
+        esac
+        # bash reads this file by parts, and the update has changed it
+        exit ;;
+    *)
+        [ -x "$core" ] || unpack
+        exec "$core" --conf "$root/Conf.toml" "$@" ;;
+esac
