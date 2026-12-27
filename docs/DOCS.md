@@ -74,7 +74,7 @@ Titles are given in English; a page has its title in its own language (the first
 | `forms` | External forms | quick forms for external users: settings of a form and its fields, parameters, hidden fields from JS |
 | `pro-custom-docs` | Custom user documentation | own help links of the user menu (`ttm__user_documentation`) |
 | `pro-css` | CSS customization | small cosmetic CSS of a schema (`h_custom_css`) |
-| `custom-interfaces` | Custom interfaces | own pages over Totum made by Totum codes (`ttm__interfaces`, `interfaces = true` of `Conf.toml`): settings and paths of an interface, matching of addresses, authorization and `webuser`, the code of a path, request variables (`$#url`, `$#get`, `$#post`), the answer, the 404 code, endpoints for JS, cookies, transaction and errors · `ci-…` |
+| `custom-interfaces` | Custom interfaces | own pages over Totum made by Totum codes (`ttm__interfaces`, `interfaces = true` of `Conf.toml`): settings and paths of an interface, matching of addresses, authorization and `webuser`, the code of a path, request variables (`$#url`, `$#uri`, `$#query`, `$#get`, `$#post`), the answer, the 404 code, endpoints for JS, cookies, transaction and errors · `ci-…` |
 | `user-colors` | User colors | palette `ttm__colors` (light / dark color by name), `##name` in codes and settings, where web resolves it (formats, panelColor, sections, buttons, panels view), dark theme, MCP `styles` · `user-colors-…` |
 | `superlang` | Superlang | multilanguage interface: enabling, switching languages, translation keys in titles and codes |
 
