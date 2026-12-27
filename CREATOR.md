@@ -248,6 +248,7 @@ Not guarded (undone by the rollback): DB writes, files of file fields and the me
 **Not undone and not blocked:**
 - sequences of ids (rolled back adds leave gaps);
 - `globVar(name; value)` — writes outside the transaction, the value **stays** after the rollback. Test with a separate name and set it to `""` after;
+- `memoryVar(name; value; ttl)` — the same: it is in the memory of the core and stays after the rollback till its `ttl` is over. Test with a separate name and a short `ttl`, or take it away after: ``value: json`null` ``;
 - functions of the project `ext…` (own PHP, `read_docs {"ref": "function-extension"}`) — they are **really done** (files, requests) and are not in the journal of external actions.
   Before a test check that no code of the chain calls them (`search_codes {"q": "\\bext\\w+\\(", "regex": true}`); if they write files, keep copies.
 

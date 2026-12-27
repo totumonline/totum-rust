@@ -97,11 +97,11 @@ Titles are given in English; a page has its title in its own language (the first
 ### Administration
 | page | title | what is inside |
 |---|---|---|
-| `ubuntu` | Installing Totum on Ubuntu 26.04 | installation script, Totum licenses (the license file, slots, what works without a license and when only `admin` works, tables of paid solutions, the check of hosts and its log, concurrent connections, users from the console `schema-users`), change of the domain, timezone (`time_zone` of `Conf.toml`) |
+| `ubuntu` | Installing Totum on Ubuntu 26.04 | installation script, Totum licenses (the license file, the test license and its report `bin/totum license-test`, slots, what works without a license and when only `admin` works, tables of paid solutions, the check of hosts and its log, concurrent connections, users from the console `schema-users`), change of the domain, timezone (`time_zone` of `Conf.toml`) |
 | `update` | Update | updating Totum with `bin/totum git-update` (steps, `--force` for a major version, return to the previous program), result, `schemas-update` / `schema-diff`, kept fields |
 | `export` | Updates and exports | moving schemas by backup, moving parts of solutions (exports): reserved names, creating and loading an export, matches, codes on loading, `bin/totum` for schemas, test → prod |
 | `backup` | Backups | backups of the database and of files, restoring |
-| `bin-totum` | Console utility bin/totum | commands of `bin/totum` by groups (installation, users, codes, updates, copies, agents); what the core does by itself instead of crontab (crons, cleaning, old notifications) |
+| `bin-totum` | Console utility bin/totum | commands of `bin/totum` by groups (installation, license, users, codes, updates, copies, agents); what the core does by itself instead of crontab (crons, cleaning, old notifications) |
 | `debugging` | Debugging | global errors, enabling debug, highlighting of fields, debug logs, finding the field with an error |
 | `optimization` | Optimization | the core `totum-core`: connection pool (`connections`), request limits (`time_limit`, `memory_limit`), soft restart; PHP-FPM only for `ext…` functions; PostgreSQL settings, CPU and RAM load, indexes; custom indexes `ttm__custom_indexes` (BTREE of several fields, GIN of lists) · `custom-indexes` |
 | `profiler` | Load profiling | profiling: activation, reading, parameters |

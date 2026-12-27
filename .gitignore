@@ -6,6 +6,7 @@
 /Conf.toml
 /Crypto.key
 /Totum.license
+/Totum.license-test
 /CalculateExtensions.php
 /FPM.totum.php.ini
 /CLI.totum.php.ini
