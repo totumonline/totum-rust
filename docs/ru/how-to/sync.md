@@ -924,10 +924,10 @@ nano /home/totum/totum-rust/Conf.toml
 
 ```
 [smtp]
-host = "smtp.ttmapp.ru"
+host = "smtp.example.com"
 port = 465
 secure = "tls"
-login = "no-reply@alliance.ttmapp.ru"
+login = "no-reply@example.com"
 password = "password_here"
 ```
 

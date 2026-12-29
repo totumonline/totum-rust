@@ -65,7 +65,7 @@ nano /home/totum/totum-rust/Totum.license
 Пример файла `Totum.license`:
 
 ```
-[{"users":40,"to":"2027-08-12","schemas":{"start.ttmapp.ru":"totum","start-dev.ttmapp.ru":"dev"},"allowed":[]}]
+[{"users":40,"to":"2027-08-12","schemas":{"example.com":"totum","dev.example.com":"dev"},"allowed":[]}]
 ---------
 VRJucMTJu9uh/a8LIBqzH5jl8NyDgKmzsR2Aa1jG9WEqW8...
 ```
@@ -114,27 +114,27 @@ VRJucMTJu9uh/a8LIBqzH5jl8NyDgKmzsR2Aa1jG9WEqW8...
 Пример отчета:
 
 ```
-Лицензия: /home/totum/totum-rust/Totum.license-test
-Это тестовая лицензия: система по ней не работает, она только для проверки.
+License: /home/totum/totum-rust/Totum.license-test
+It is a test license: the system does not work by it.
 
-Что в лицензии
-  хосты и схемы: start.ttmapp.ru → totum, start-dev.ttmapp.ru → dev
-  платные решения: b2m
-  [OK] действует по 2027-08-12 включительно
-  [OK] слотов пользователей: 40, сейчас занято: 12 (dev — 2, totum — 10), свободно: 28
+What is in the license
+  hosts and schemas: example.com → totum, dev.example.com → dev
+  paid solutions: b2m
+  [OK] the last day is 2027-08-12
+  [OK] slots of users: 40, taken now: 12 (dev — 2, totum — 10), free: 28
 
-Хосты и схемы этого сервера (Conf.toml)
- start-dev.ttmapp.ru → dev
-  [OK] хост и схема есть в лицензии
-  [OK] проверка хоста пройдена: он ведет на этот сервер
-  [OK] работать могут все
- start.ttmapp.ru → totum
-  [OK] хост и схема есть в лицензии
-  [OK] проверка хоста пройдена: он ведет на этот сервер
-  [OK] таблицы платных решений разрешены
-  [OK] работать могут все
+Hosts and schemas of this server (Conf.toml)
+ dev.example.com → dev
+  [OK] the host and the schema are in the license
+  [OK] the check of the host is passed: it leads to this server
+  [OK] everybody can work
+ example.com → totum
+  [OK] the host and the schema are in the license
+  [OK] the check of the host is passed: it leads to this server
+  [OK] the tables of paid solutions are allowed
+  [OK] everybody can work
 
-ИТОГ: лицензия подходит этому серверу.
+RESULT: the license fits this server.
 ```
 
 + `[OK]` — все в порядке.
@@ -198,7 +198,7 @@ sudo journalctl -u totum-core -n 50
 ```
 
 ```
-license: the host start.ttmapp.ru is not confirmed (3 of 10): …
+license: the host example.com is not confirmed (3 of 10): …
 ```
 
 В конце строки — причина: ошибка сети или `another server answers there`, если по этому адресу отвечает другой сервер.
