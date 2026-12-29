@@ -24,18 +24,19 @@
 
 + Команды `execSSH` всегда стартуют из корневой папки установки (в которой лежит `Conf.toml`) — одинаково из страницы, крона и демона. Папка, которую отдает nginx, — `http/` внутри нее: файлы витрины и полей Файл в командах пишутся как `http/…`.
 
-В B2M картинки товаров сжимаются ImageMagick: файл передается на `stdin`, результат возвращается в base64 и записывается в поле файла:
+> Для частых задач команды сервера не нужны: картинки меняет [imageTransform][745], файлы записывает и удаляет [fileSave][742] и [fileDelete][743], файлы читает [fileGetContent][320] с `folder`. Они работают и при `exec_ssh = false`, а запись файлов отменяется вместе с откатом действия.
+
+Пример: программа ImageMagick получает файл на `stdin`, результат возвращается в base64 и записывается в поле файла:
 
 ```totum
-filestring: execSSH(ssh: str`"magick" ++ $input_file ++ "-resize 1500x1500^ -gravity center -extent 1500x1500 -quality" ++ $quality ++ $type + ":- | base64 -w 0"`; stdin: $getcontent)
+filestring: execSSH(ssh: str`"magick" ++ $input_file ++ "-colorspace Gray" ++ $type + ":- | base64 -w 0"`; stdin: $getcontent)
 
 	input_file: str`$#nfv[0][ext] + ":-"`
 	getcontent: fileGetContent(file: $#nfv[0][file])
-	quality: @b2m___global_settings.h_image_compression_quality
-	type: @b2m___global_settings.h_image_compression_type
+	type: "webp"
 ```
 
-Шаблоны витрины читаются `execSSH` из файлов интерфейса, сгенерированный HTML меню и фильтров записывается в файлы (`cat > …` со `stdin`).
+В B2M размеры и формат картинок меняет `imageTransform`, шаблоны витрины читаются `fileGetContent`, а сгенерированный HTML меню и фильтров записывается `fileSave`.
 
 ## <a name="pt-ext-php"></a> Чего нет в Totum — ext-функции на PHP
 

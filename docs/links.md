@@ -636,3 +636,8 @@
 [738]: /syntax#sx-addressing-last-value
 [739]: /functions#fn-execSSH-stdin
 [740]: /update#held-fields
+[741]: /functions#fn-selectAgg
+[742]: /functions#fn-fileSave
+[743]: /functions#fn-fileDelete
+[744]: /functions#fn-strRegReplace
+[745]: /functions#fn-imageTransform

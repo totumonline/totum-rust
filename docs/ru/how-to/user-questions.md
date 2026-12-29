@@ -1155,23 +1155,23 @@ row: json`{"key1": "value1", "key2": [1, 2]}`
 
 **Ответ**
 
-Функции замены по регулярному выражению нет. Совпадения находит `strRegAllMatches`, а удаляет их `strReplace` со списком в `from`:
+Замену по регулярному выражению делает `strRegReplace`. Два шаблона подряд — сначала парные теги вместе с содержимым, затем оставшиеся одиночные:
 
 ```totum
-=: strReplace(str: $without_pairs; from: $single_tags; to: "")
-	without_pairs: strReplace(str: #some_text; from: $pairs; to: "")
-		pairs: while(preaction: $find_pairs; action: $#pair_matches[0])
-			find_pairs: strRegAllMatches(str: #some_text; template: "<([a-z][a-z0-9]*)\b[^>]*>.*?</\1>"; matches: "pair_matches"; flags: "uis")
-	single_tags: while(preaction: $find_single; action: $#single_matches[0])
-		find_single: strRegAllMatches(str: $without_pairs; template: "<[^>]+>"; matches: "single_matches"; flags: "u")
+=: strRegReplace(str: #some_text; template: $templates; to: ""; flags: "uis")
+
+	templates: json`["<([a-z][a-z0-9]*)\\b[^>]*>.*?</\\1>", "<[^>]+>"]`
 ```
 
 + Первый шаблон находит парные теги вместе с содержимым (`<b>текст</b>`). Флаг `s` — содержимое может занимать несколько строк, `i` — теги в любом регистре.
-+ В переменную из `matches` записывается список списков: `[0]` — полные совпадения, они и передаются в `from`.
-+ `while` здесь только для того, чтобы сначала выполнить поиск (`preaction`), а затем вернуть найденное.
+
 + Второй шаблон убирает оставшиеся одиночные теги (`<br>`, `<img …>`).
+
++ Внутри `` json`…` `` обратная косая черта удваивается, как в любом JSON.
+
 + Вложенные одноимённые теги (`<div><div>…</div></div>`) первый шаблон удаляет не полностью: совпадение заканчивается на первом закрывающем теге.
-+ Чтобы убрать только теги и оставить текст внутри них, достаточно второго шаблона по исходной строке.
+
++ Чтобы убрать только теги и оставить текст внутри них, достаточно второго шаблона.
 
 ## <a name="nested-json-value"></a> Значение из вложенного JSON
 
