@@ -49,6 +49,12 @@ To add an exception for this directory, call:
 bin/totum git-update --force
 ```
 
+Если решение на Totum обновляется своей командой, стандартное обновление можно заблокировать: задайте в `Conf.toml` (выше первой секции `[…]`) текст, который `bin/totum git-update` выведет вместо обновления. С `--force` она тоже не сработает.
+
+```
+block_update = "Use bin/abiertum git-update instead"
+```
+
 Если после обновления что-то пошло не так, можно вернуться на прежнюю программу: `cp bin/totum-core.old bin/totum-core` и `sudo service totum-core restart`.
 
 ## <a name="result"></a> Результат выполнения

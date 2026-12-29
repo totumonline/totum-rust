@@ -17,7 +17,16 @@ unpack() {
 
 major() { sed 's/[^0-9].*//;q'; }
 
+# block_update of Conf.toml: a solution that is updated by its own command says here which one
+blocked() {
+    [ -f "$root/Conf.toml" ] || return 0
+    sed -nE "/^ *\\[/q; s/^ *block_update *= *(\"([^\"]*)\"|'([^']*)') *(#.*)?\$/\\2\\3/p" "$root/Conf.toml"
+}
+
 git_update() {
+    local why
+    why=$(blocked)
+    if [ -n "$why" ]; then echo "$why" >&2; exit 1; fi
     cd "$root"
     git fetch -q origin "$branch" || { echo "The new version is not received from GitHub." >&2; exit 1; }
     local old new
